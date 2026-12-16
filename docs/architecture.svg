@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="663" height="781" viewBox="0 0 663 781" role="img" aria-labelledby="title description">
+  <title id="title">How much variance does a 2D PCA plot retain? · Architecture and data flow</title>
+  <desc id="description">Digits 64 features → Fit PCA separately on each dataset. Synthetic data 30 features → Fit PCA separately on each dataset. Fit PCA separately on each dataset → Accumulate explained variance. Accumulate explained variance → Read the total at component two. Read the total at component two → Does the 2D view retain enough variance?. Does the 2D view retain enough variance? → Use the scatter plot as a summary (Yes). Does the 2D view retain enough variance? → Look beyond the first two components (No).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="661" height="779" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M226.98,76.29 C236.94,87.57 248.03,100.1 258.52,111.97" class="edge-bg"/><path d="M226.98,76.29 C236.94,87.57 248.03,100.1 258.52,111.97" class="edge"/><polygon class="arrow" points="261.22,109.58 265.34,119.68 255.82,114.35"/></g>
+    <g class="gray"><path d="M375.02,76.29 C365.06,87.57 353.97,100.1 343.47,111.97" class="edge-bg"/><path d="M375.02,76.29 C365.06,87.57 353.97,100.1 343.47,111.97" class="edge"/><polygon class="arrow" points="346.18,114.35 336.66,119.68 340.78,109.58"/></g>
+    <g class="gray"><path d="M301,199.3 C301,209.53 301,220.81 301,231.69" class="edge-bg"/><path d="M301,199.3 C301,209.53 301,220.81 301,231.69" class="edge"/><polygon class="arrow" points="304.6,231.4 301,241.7 297.39,231.4"/></g>
+    <g class="gray"><path d="M301,322.3 C301,332.54 301,343.82 301,354.69" class="edge-bg"/><path d="M301,322.3 C301,332.54 301,343.82 301,354.69" class="edge"/><polygon class="arrow" points="304.6,354.4 301,364.7 297.39,354.4"/></g>
+    <g class="gray"><path d="M301,445.3 C301,455.54 301,466.82 301,477.7" class="edge-bg"/><path d="M301,445.3 C301,455.54 301,466.82 301,477.7" class="edge"/><polygon class="arrow" points="304.6,477.4 301,487.7 297.39,477.4"/></g>
+    <g class="green"><path d="M263.32,568.46 C241.22,590.42 213.1,618.37 189.49,641.82" class="edge-bg"/><path d="M263.32,568.46 C241.22,590.42 213.1,618.37 189.49,641.82" class="edge"/><polygon class="arrow" points="192.32,644.09 182.48,648.8 187.24,638.98"/></g>
+    <g class="red"><path d="M338.92,568.46 C361.15,590.42 389.45,618.37 413.21,641.82" class="edge-bg"/><path d="M338.92,568.46 C361.15,590.42 389.45,618.37 413.21,641.82" class="edge"/><polygon class="arrow" points="415.48,639 420.28,648.8 410.41,644.13"/></g>
+    <g class="ink"><rect class="node" x="107" y="0" width="174" height="76" rx="14"/><circle class="well" cx="138" cy="38" r="20"/><use xlink:href="#i-doc" transform="translate(124.8,24.8) scale(.55)"/><text x="215" y="32.5" class="main">Digits</text><text x="215" y="55.5" class="sub">64 features</text></g>
+    <g class="green"><rect class="node" x="148" y="123.01" width="306" height="76" rx="14"/><circle class="well" cx="179" cy="161.01" r="20"/><use xlink:href="#i-grid" transform="translate(165.8,147.81) scale(.55)"/><text x="322" y="155.51" class="main">Fit PCA separately on each</text><text x="322" y="178.51" class="main">dataset</text></g>
+    <g class="ink"><rect class="node" x="308" y="0" width="200" height="76" rx="14"/><circle class="well" cx="339" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(325.8,24.8) scale(.55)"/><text x="429" y="32.5" class="main">Synthetic data</text><text x="429" y="55.5" class="sub">30 features</text></g>
+    <g class="green"><rect class="node" x="167" y="246.01" width="268" height="76" rx="14"/><circle class="well" cx="198" cy="284.01" r="20"/><use xlink:href="#i-bars" transform="translate(184.8,270.81) scale(.55)"/><text x="322" y="278.51" class="main">Accumulate explained</text><text x="322" y="301.51" class="main">variance</text></g>
+    <g class="blue"><rect class="node" x="190.5" y="369.01" width="221" height="76" rx="14"/><circle class="well" cx="221.5" cy="407.01" r="20"/><use xlink:href="#i-doc" transform="translate(208.3,393.81) scale(.55)"/><text x="322" y="401.51" class="main">Read the total at</text><text x="322" y="424.51" class="main">component two</text></g>
+    <g class="amber"><rect class="node" x="159.5" y="492.02" width="283" height="76" rx="14"/><circle class="well" cx="190.5" cy="530.02" r="20"/><use xlink:href="#i-split" transform="translate(177.3,516.82) scale(.55)"/><text x="322" y="524.52" class="main">Does the 2D view retain</text><text x="322" y="547.52" class="main">enough variance?</text></g>
+    <g class="green"><rect class="node" x="0" y="652.02" width="284" height="76" rx="14"/><circle class="well" cx="31" cy="690.02" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,676.82) scale(.55)"/><text x="163" y="684.52" class="main">Use the scatter plot as a</text><text x="163" y="707.52" class="main">summary</text></g>
+    <g class="green"><rect class="node" x="311" y="652.02" width="300" height="76" rx="14"/><circle class="well" cx="342" cy="690.02" r="20"/><use xlink:href="#i-check" transform="translate(328.8,676.82) scale(.55)"/><text x="482" y="684.52" class="main">Look beyond the first two</text><text x="482" y="707.52" class="main">components</text></g>
+    <g class="green"><rect class="pill" x="244.42" y="595.02" width="49" height="30" rx="10"/><text x="268.92" y="615.62" class="badge">Yes</text></g>
+    <g class="red"><rect class="pill" x="404.03" y="595.02" width="46" height="30" rx="10"/><text x="427.03" y="615.62" class="badge">No</text></g>
+  </g>
+</svg>
